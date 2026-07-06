@@ -285,7 +285,7 @@
         }
         
         .face-skin { background: #ffcc99; }
-        .face-skin-brown { background: #c68642; }
+        .face-skin-brown { background: #e0ac69; }
         .face-hair { background: #8B4513; }
         .face-hair-blonde { background: #f4d03f; }
         .face-hair-blonde-dark { background: #c9a832; }
@@ -473,6 +473,37 @@
             margin: 10px 0;
         }
         
+        /* Photos & files box */
+        .files-box {
+            margin-top: 30px;
+            padding: 30px;
+            background: var(--darker-bg);
+            border: 4px dashed var(--cc-purple);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .files-box:hover {
+            border-color: var(--cc-green);
+            box-shadow: 0 0 20px rgba(68, 204, 68, 0.3);
+        }
+        
+        .files-box .files-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .files-box p {
+            font-size: 12px;
+            color: var(--cc-green);
+            margin-bottom: 8px;
+        }
+        
+        .files-box span {
+            font-size: 10px;
+            color: #888;
+        }
+        
         /* Season tabs */
         .season-tabs {
             display: flex;
@@ -512,336 +543,6 @@
         }
         
      <style>
-/* Pixel art scene */
-.pixel-scene {
-    width: 100%;
-    max-width: 600px;
-    height: 400px;
-    margin: 30px auto;
-    padding: 40px;
-    background: linear-gradient(180deg, #87ceeb 0%, #90ee90 100%);
-    border: 8px solid var(--cc-purple);
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    overflow: hidden;
-}
-
-/* Pixel grid for ground */
-.pixel-ground {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 60px;
-    background: repeating-linear-gradient(
-        90deg,
-        #8B4513 0px,
-        #8B4513 10px,
-        #654321 10px,
-        #654321 20px
-    );
-    border-top: 4px solid #000;
-}
-
-/* Kubb King - More pixelated */
-.kubb-king {
-    position: absolute;
-    left: 70%;
-    bottom: 60px;
-    width: 48px;
-    height: 120px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transform-origin: bottom center;
-    animation: kingFall 4s ease-in-out infinite;
-    image-rendering: pixelated;
-}
-
-@keyframes kingFall {
-    0%, 40% {
-        transform: rotate(0deg);
-        opacity: 1;
-    }
-    43% {
-        transform: rotate(0deg);
-        opacity: 1;
-    }
-    48% {
-        transform: rotate(15deg);
-        opacity: 1;
-    }
-    55% {
-        transform: rotate(45deg);
-        opacity: 1;
-    }
-    63% {
-        transform: rotate(90deg) translateY(10px);
-        opacity: 0.9;
-    }
-    78%, 100% {
-        transform: rotate(0deg);
-        opacity: 1;
-    }
-}
-
-/* Pixelated crown */
-.king-crown {
-    width: 48px;
-    height: 24px;
-    position: relative;
-    margin-bottom: 0;
-    display: grid;
-    grid-template-columns: repeat(6, 8px);
-    grid-template-rows: repeat(3, 8px);
-    image-rendering: pixelated;
-}
-
-.crown-pixel {
-    width: 8px;
-    height: 8px;
-    background: #FFD700;
-    border: 1px solid #000;
-    box-sizing: border-box;
-}
-
-.crown-pixel.dark {
-    background: #DAA520;
-}
-
-.crown-pixel.empty {
-    background: transparent;
-    border: none;
-}
-
-/* King body - pixel blocks */
-.king-body {
-    width: 40px;
-    height: 96px;
-    display: grid;
-    grid-template-columns: repeat(5, 8px);
-    grid-template-rows: repeat(12, 8px);
-    border: 3px solid #000;
-    image-rendering: pixelated;
-}
-
-.body-pixel {
-    width: 8px;
-    height: 8px;
-    background: #8B4513;
-    border: 1px solid #654321;
-    box-sizing: border-box;
-}
-
-.body-pixel.dark {
-    background: #654321;
-}
-
-/* Baton - more pixelated */
-.baton {
-    position: absolute;
-    left: 20%;
-    bottom: 120px;
-    width: 64px;
-    height: 16px;
-    display: grid;
-    grid-template-columns: repeat(8, 8px);
-    grid-template-rows: repeat(2, 8px);
-    animation: flyBaton 4s ease-in-out infinite;
-    transform-origin: center;
-    image-rendering: pixelated;
-    z-index: 10;
-}
-
-.baton-pixel {
-    width: 8px;
-    height: 8px;
-    background: #8B4513;
-    border: 1px solid #000;
-    box-sizing: border-box;
-}
-
-.baton-pixel.light {
-    background: #A0522D;
-}
-
-.baton-pixel.dark {
-    background: #654321;
-}
-
-@keyframes flyBaton {
-    0%, 10% {
-        left: 10%;
-        bottom: 120px;
-        transform: rotate(0deg);
-        opacity: 1;
-    }
-    40% {
-        left: 50%;
-        bottom: 140px;
-        transform: rotate(180deg);
-        opacity: 1;
-    }
-    45% {
-        left: 65%;
-        bottom: 130px;
-        transform: rotate(360deg);
-        opacity: 1;
-    }
-    50% {
-        left: 68%;
-        bottom: 120px;
-        transform: rotate(400deg);
-        opacity: 0;
-    }
-    85% {
-        left: 10%;
-        bottom: 120px;
-        transform: rotate(0deg);
-        opacity: 0;
-    }
-    90%, 100% {
-        left: 10%;
-        bottom: 120px;
-        transform: rotate(0deg);
-        opacity: 1;
-    }
-}
-
-/* Pixel motion trail */
-.motion-trail {
-    position: absolute;
-    left: 15%;
-    bottom: 120px;
-    display: flex;
-    gap: 8px;
-    animation: fadeMotion 4s ease-in-out infinite;
-}
-
-.motion-pixel {
-    width: 12px;
-    height: 12px;
-    background: rgba(255, 255, 255, 0.7);
-    border: 2px solid rgba(0, 0, 0, 0.3);
-    image-rendering: pixelated;
-}
-
-@keyframes fadeMotion {
-    0%, 45%, 100% {
-        opacity: 0;
-    }
-    15%, 35% {
-        opacity: 1;
-    }
-}
-
-/* Pixel impact effect */
-.impact-pixels {
-    position: absolute;
-    left: 68%;
-    bottom: 140px;
-    width: 64px;
-    height: 64px;
-    display: grid;
-    grid-template-columns: repeat(4, 16px);
-    grid-template-rows: repeat(4, 16px);
-    animation: impactBurst 4s ease-out infinite;
-    pointer-events: none;
-}
-
-.impact-pixel {
-    width: 16px;
-    height: 16px;
-    background: #FFD700;
-    border: 2px solid #FFA500;
-    opacity: 0;
-    image-rendering: pixelated;
-}
-
-@keyframes impactBurst {
-    0%, 45% {
-        transform: scale(0) rotate(0deg);
-        opacity: 0;
-    }
-    50% {
-        transform: scale(0.5) rotate(45deg);
-        opacity: 1;
-    }
-    52% {
-        transform: scale(1) rotate(90deg);
-        opacity: 0.8;
-    }
-    55% {
-        transform: scale(1.5) rotate(135deg);
-        opacity: 0;
-    }
-    100% {
-        transform: scale(0) rotate(0deg);
-        opacity: 0;
-    }
-}
-
-/* Cloud pixels in background */
-.pixel-cloud {
-    position: absolute;
-    top: 40px;
-    display: grid;
-    grid-template-columns: repeat(6, 12px);
-    grid-template-rows: repeat(3, 12px);
-    animation: floatCloud 20s linear infinite;
-}
-
-.pixel-cloud:nth-child(1) {
-    left: 10%;
-}
-
-.pixel-cloud:nth-child(2) {
-    left: 60%;
-    top: 80px;
-    animation-delay: -10s;
-}
-
-.cloud-pixel {
-    width: 12px;
-    height: 12px;
-    background: white;
-    border: 1px solid #e0e0e0;
-    opacity: 0.8;
-}
-
-.cloud-pixel.empty {
-    background: transparent;
-    border: none;
-}
-
-@keyframes floatCloud {
-    0% {
-        transform: translateX(-100px);
-    }
-    100% {
-        transform: translateX(700px);
-    }
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .pixel-scene {
-        height: 300px;
-    }
-    
-    .kubb-king {
-        width: 36px;
-        height: 90px;
-        left: 65%;
-    }
-    
-    .baton {
-        width: 48px;
-        height: 12px;
-    }
-}
 /* Language Switcher - NES Style */
 .lang-switcher {
     position: fixed;
@@ -894,336 +595,6 @@
         padding: 8px 12px;
     }
 }</style>
-
-<!-- STEP 2: REPLACE THE HTML (find the <div class="pixel-scene"> section and replace with this) -->
-<div class="pixel-scene">
-    <!-- Ground -->
-    <div class="pixel-ground"></div>
-    
-    <!-- Clouds in background -->
-    <div class="pixel-cloud">
-        <div class="cloud-pixel empty"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel empty"></div>
-        <div class="cloud-pixel empty"></div>
-        
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        
-        <div class="cloud-pixel empty"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel empty"></div>
-        <div class="cloud-pixel empty"></div>
-    </div>
-    
-    <div class="pixel-cloud">
-        <div class="cloud-pixel empty"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel empty"></div>
-        <div class="cloud-pixel empty"></div>
-        
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        
-        <div class="cloud-pixel empty"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel"></div>
-        <div class="cloud-pixel empty"></div>
-        <div class="cloud-pixel empty"></div>
-    </div>
-    
-    <!-- Baton (flying projectile) -->
-    <div class="baton">
-        <div class="baton-pixel dark"></div>
-        <div class="baton-pixel"></div>
-        <div class="baton-pixel light"></div>
-        <div class="baton-pixel light"></div>
-        <div class="baton-pixel light"></div>
-        <div class="baton-pixel light"></div>
-        <div class="baton-pixel"></div>
-        <div class="baton-pixel dark"></div>
-        
-        <div class="baton-pixel dark"></div>
-        <div class="baton-pixel"></div>
-        <div class="baton-pixel light"></div>
-        <div class="baton-pixel light"></div>
-        <div class="baton-pixel light"></div>
-        <div class="baton-pixel light"></div>
-        <div class="baton-pixel"></div>
-        <div class="baton-pixel dark"></div>
-    </div>
-    
-    <!-- Motion trail -->
-    <div class="motion-trail">
-        <div class="motion-pixel"></div>
-        <div class="motion-pixel"></div>
-        <div class="motion-pixel"></div>
-    </div>
-    
-    <!-- Impact effect -->
-    <div class="impact-pixels">
-        <div class="impact-pixel"></div>
-        <div class="impact-pixel"></div>
-        <div class="impact-pixel"></div>
-        <div class="impact-pixel"></div>
-        
-        <div class="impact-pixel"></div>
-        <div class="impact-pixel"></div>
-        <div class="impact-pixel"></div>
-        <div class="impact-pixel"></div>
-        
-        <div class="impact-pixel"></div>
-        <div class="impact-pixel"></div>
-        <div class="impact-pixel"></div>
-        <div class="impact-pixel"></div>
-        
-        <div class="impact-pixel"></div>
-        <div class="impact-pixel"></div>
-        <div class="impact-pixel"></div>
-        <div class="impact-pixel"></div>
-    </div>
-    
-    <!-- Kubb King -->
-    <div class="kubb-king">
-        <!-- Crown made of pixels -->
-        <div class="king-crown">
-            <!-- Row 1 - top peaks -->
-            <div class="crown-pixel empty"></div>
-            <div class="crown-pixel"></div>
-            <div class="crown-pixel empty"></div>
-            <div class="crown-pixel empty"></div>
-            <div class="crown-pixel"></div>
-            <div class="crown-pixel empty"></div>
-            
-            <!-- Row 2 - middle -->
-            <div class="crown-pixel"></div>
-            <div class="crown-pixel"></div>
-            <div class="crown-pixel"></div>
-            <div class="crown-pixel"></div>
-            <div class="crown-pixel"></div>
-            <div class="crown-pixel"></div>
-            
-            <!-- Row 3 - base -->
-            <div class="crown-pixel dark"></div>
-            <div class="crown-pixel dark"></div>
-            <div class="crown-pixel dark"></div>
-            <div class="crown-pixel dark"></div>
-            <div class="crown-pixel dark"></div>
-            <div class="crown-pixel dark"></div>
-        </div>
-        
-        <!-- Body made of pixels -->
-        <div class="king-body">
-            <!-- 12 rows x 5 columns of wood texture pixels -->
-            <div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div>
-            <div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div>
-            <div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div>
-            <div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div>
-            <div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div>
-            <div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div>
-            <div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div>
-            <div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div>
-            <div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div>
-            <div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div>
-            <div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div>
-            <div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div><div class="body-pixel"></div><div class="body-pixel dark"></div>
-        </div>
-    </div>
-</div>
-
-                /* Highscore link text */
-        .highscore-link {
-            text-align: center;
-            margin-top: 40px;
-            padding: 20px;
-            cursor: pointer;
-            transition: all 0.5s;
-        }
-
-        .highscore-link p {
-            font-family: 'Press Start 2P', cursive;
-            font-size: 12px;
-            color: var(--cc-green);
-            text-shadow: 2px 2px 0px var(--cc-purple);
-            animation: blink-cursor 2s step-end infinite;
-        }
-
-        .highscore-link:hover p {
-            color: var(--accent-purple);
-            transform: scale(1.1);
-            text-shadow: 2px 2px 0px var(--cc-green);
-        }
-
-        /* Highscore Modal */
-        .highscore-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(10, 10, 26, 0.95);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            animation: fadeIn 0.5s ease-out;
-        }
-
-        .highscore-modal.active {
-            display: flex;
-        }
-
-        .highscore-content {
-            background: #000000;
-            border: 8px solid var(--cc-purple);
-            padding: 40px;
-            max-width: 700px;
-            width: 90%;
-            position: relative;
-            animation: slideUp 0.4s ease-out;
-            max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 0 30px rgba(139, 76, 158, 0.5);
-        }
-
-        .highscore-content h2 {
-            font-family: 'Press Start 2P', cursive;
-            color: var(--cc-green);
-            font-size: 24px;
-            margin-bottom: 30px;
-            text-align: center;
-            text-shadow: 2px 2px 0px var(--cc-purple);
-        }
-
-        .highscore-tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 30px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .highscore-tab {
-            font-family: 'Press Start 2P', cursive;
-            font-size: 9px;
-            padding: 15px 20px;
-            background: #000000;
-            color: var(--cc-purple);
-            border: 4px solid var(--cc-purple);
-            cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: 4px 4px 0px var(--cc-purple);
-        }
-
-        .highscore-tab:hover {
-            background: var(--cc-purple);
-            color: var(--cc-green);
-            transform: translate(-2px, -2px);
-            box-shadow: 6px 6px 0px var(--cc-green);
-        }
-
-        .highscore-tab:active {
-            transform: translate(2px, 2px);
-            box-shadow: 2px 2px 0px var(--cc-purple);
-        }
-
-        .highscore-tab.active {
-            background: var(--cc-purple);
-            color: var(--cc-green);
-            border-color: var(--cc-green);
-            box-shadow: 4px 4px 0px var(--cc-green);
-        }
-
-        .highscore-tab-content {
-            display: none;
-        }
-
-        .highscore-tab-content.active {
-            display: block;
-        }
-
-        .highscore-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .highscore-item {
-            background: var(--darker-bg);
-            border: 4px solid var(--cc-green);
-            padding: 15px 20px;
-            margin-bottom: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.3s;
-            box-shadow: 0 0 10px rgba(68, 204, 68, 0.2);
-        }
-
-        .highscore-item:hover {
-            border-color: var(--accent-purple);
-            transform: translateX(5px);
-            box-shadow: 0 0 20px rgba(119, 68, 255, 0.4);
-        }
-
-        .highscore-rank {
-            font-family: 'Press Start 2P', cursive;
-            font-size: 24px;
-            color: var(--cc-green);
-            min-width: 50px;
-            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
-        }
-
-        .highscore-name {
-            font-family: 'Press Start 2P', cursive;
-            font-size: 11px;
-            color: var(--cc-green);
-            flex-grow: 1;
-            text-align: left;
-            margin-left: 20px;
-        }
-
-        .highscore-score {
-            font-family: 'Press Start 2P', cursive;
-            font-size: 18px;
-            color: var(--cc-green);
-            font-weight: bold;
-            text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.5);
-        }
-
-        /* Medal colors for top 3 */
-        .highscore-item:nth-child(1) .highscore-rank {
-            color: #FFD700;
-            animation: shimmer 2s infinite;
-        }
-
-        .highscore-item:nth-child(2) .highscore-rank {
-            color: #C0C0C0;
-        }
-
-        .highscore-item:nth-child(3) .highscore-rank {
-            color: #CD7F32;
-        }
-
-        @keyframes shimmer {
-            0%, 100% { filter: brightness(1); }
-            50% { filter: brightness(1.3); }
-        }
-    </style>
 </head>
 <body>
     <!-- Language Switcher -->
@@ -1378,11 +749,11 @@
         <div class="marquee">
             <div class="marquee-content">
                 <span>▶ CHAMPIONS OF NORRTÄLJE TOURNAMENT 3 JAN 2026 ◀</span>
+                <span>▶ SUCCESS FOR CC IN THE EKC: 1/8 FINAL + 2 PLAYERS ON THE NATIONAL TEAM ◀</span>
                 <span>▶ CHAMPIONS OF NORRTÄLJE TOURNAMENT 3 JAN 2026 ◀</span>
+                <span>▶ SUCCESS FOR CC IN THE EKC: 1/8 FINAL + 2 PLAYERS ON THE NATIONAL TEAM ◀</span>
                 <span>▶ CHAMPIONS OF NORRTÄLJE TOURNAMENT 3 JAN 2026 ◀</span>
-                <span>▶ CHAMPIONS OF NORRTÄLJE TOURNAMENT 3 JAN 2026 ◀</span>
-                <span>▶ CHAMPIONS OF NORRTÄLJE TOURNAMENT 3 JAN 2026 ◀</span>
-                <span>▶ CHAMPIONS OF NORRTÄLJE TOURNAMENT 3 JAN 2026 ◀</span>
+                <span>▶ SUCCESS FOR CC IN THE EKC: 1/8 FINAL + 2 PLAYERS ON THE NATIONAL TEAM ◀</span>
             </div>
         </div>
         
@@ -1408,23 +779,6 @@
                 For us, kubb is a passion we share as a team. We see every match as a chance to 
                 improve and enjoy competing together.
             </p>
-            
-            <!-- Pixel art kubb game scene -->
-            <div class="pixel-scene">
-                <div class="baton"></div>
-                <div class="motion-lines"></div>
-                <div class="impact-effect"></div>
-                <div class="kubb-king">
-                    <div class="king-crown">
-                        <div class="crown-notch"></div>
-                        <div class="crown-notch"></div>
-                        <div class="crown-notch"></div>
-                        <div class="crown-notch"></div>
-                    </div>
-                    <div class="king-body"></div>
-                </div>
-            </div>
-     
         </section>
 
         
@@ -1570,10 +924,6 @@
                 </div>
             </div>
             
-            <div class="highscore-link" onclick="showHighscores()">
-                <p>▶ HIGHSCORES ◀</p>
-            </div>
-            
         </section>
         
         <!-- Player Card Overlay -->
@@ -1591,77 +941,12 @@
                     <p id="cardAcc_over7">Accuracy >7m: --</p>
                     <p id="cardThrowin">Throw In: --</p>
                     <p id="cardWC1v1">WC 1v1: --</p>
-                    <p id="cardEC1v1">EC 1v1: --</p>
+                    <p id="cardEC1v1">EKC 1v1: --</p>
                     <p id="cardTeamWC">Team WC: --</p>
-                    <p id="cardTeamEC">Team EC: --</p>
+                    <p id="cardTeamEC">Team EKC: --</p>
                 </div>
             </div>
         </div>
-         <!-- Highscore Modal -->
-        <div class="highscore-modal" id="highscoreModal">
-            <div class="highscore-content">
-                <div class="close-card" onclick="closeHighscores()">X</div>
-                <h2>🏆 HIGHSCORES 🏆</h2>
-                
-                <div class="highscore-tabs">
-                    <button class="highscore-tab" onclick="switchHighscoreTab('kings')">THE KINGS KIN THROW</button>
-                    <button class="highscore-tab active" onclick="switchHighscoreTab('cross')">THE CROSS</button>
-                </div>
-                
-                <!-- The Kings Kin Throw Tab -->
-                <div class="highscore-tab-content" id="highscore-kings">
-                    <ul class="highscore-list">
-                        <li class="highscore-item">
-                            <span class="highscore-rank">1</span>
-                            <span class="highscore-name">Coming Soon...</span>
-                            <span class="highscore-score">--</span>
-                        </li>
-                    </ul>
-                </div>
-                
-                <!-- The Cross Tab -->
-                <div class="highscore-tab-content active" id="highscore-cross">
-                    <ul class="highscore-list">
-                        <li class="highscore-item">
-                            <span class="highscore-rank">1</span>
-                            <span class="highscore-name">MARTIN SEGERLUND</span>
-                            <span class="highscore-score">23</span>
-                        </li>
-                        <li class="highscore-item">
-                            <span class="highscore-rank">2</span>
-                            <span class="highscore-name">MARTIN SEGERLUND</span>
-                            <span class="highscore-score">19</span>
-                        </li>
-                        <li class="highscore-item">
-                            <span class="highscore-rank">3</span>
-                            <span class="highscore-name">MANNE GODHE</span>
-                            <span class="highscore-score">18</span>
-                        </li>
-                        <li class="highscore-item">
-                            <span class="highscore-rank">4</span>
-                            <span class="highscore-name">PATRIK JANGEMO</span>
-                            <span class="highscore-score">16</span>
-                        </li>
-                        <li class="highscore-item">
-                            <span class="highscore-rank">5</span>
-                            <span class="highscore-name">MANNE GODHE</span>
-                            <span class="highscore-score">15</span>
-                        </li>
-                        <li class="highscore-item">
-                            <span class="highscore-rank">6</span>
-                            <span class="highscore-name">JOHAN JOHANSSON</span>
-                            <span class="highscore-score">13</span>
-                        </li>
-                        <li class="highscore-item">
-                            <span class="highscore-rank">7</span>
-                            <span class="highscore-name">FLAVIO SJÖSTRÖM</span>
-                            <span class="highscore-score">11</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        
         <!-- Stats Section -->
         <section id="stats">
             <h2>SEASON RESULTS</h2>
@@ -1677,25 +962,7 @@
                 <div style="margin-bottom: 30px; text-align: center; color: var(--cc-green);">
                     <p style="font-size: 16px; margin-bottom: 10px;">🏆 TOURNAMENT RESULTS 🏆</p>
                     <p style="font-size: 14px; margin: 5px 0;">WC 6vs6: ROUND OF 16</p>
-                    <p style="font-size: 14px; margin: 5px 0;">EC 3vs3: ROUND OF 32</p>
-                </div>
-                <div class="stats">
-                    <div class="stat-box">
-                        <p>GAMES WON</p>
-                        <span class="stat-number">142</span>
-                    </div>
-                    <div class="stat-box">
-                        <p>WIN STREAK</p>
-                        <span class="stat-number">31</span>
-                    </div>
-                    <div class="stat-box">
-                        <p>KUBBS TOPPLED</p>
-                        <span class="stat-number">11,234</span>
-                    </div>
-                    <div class="stat-box">
-                        <p>KINGS CONQUERED</p>
-                        <span class="stat-number">142</span>
-                    </div>
+                    <p style="font-size: 14px; margin: 5px 0;">EKC 3vs3: ROUND OF 32</p>
                 </div>
                 
                 <p style="margin-top: 30px; text-align: center;">
@@ -1709,30 +976,20 @@
                     <p style="font-size: 16px; margin-bottom: 10px;">🏆 TOURNAMENT RESULTS 🏆</p>
                     <p style="font-size: 14px; margin: 5px 0;">WINNER OF NORRTÄLJE CUP</p>
                     <p style="font-size: 14px; margin: 5px 0; color: #888;">WC 6vs6: UPCOMING</p>
-                    <p style="font-size: 14px; margin: 5px 0; color: #888;">EC 3vs3: UPCOMING</p>
-                </div>
-                <div class="stats">
-                    <div class="stat-box">
-                        <p>GAMES WON</p>
-                        <span class="stat-number">8</span>
-                    </div>
-                    <div class="stat-box">
-                        <p>WIN STREAK</p>
-                        <span class="stat-number">5</span>
-                    </div>
-                    <div class="stat-box">
-                        <p>KUBBS TOPPLED</p>
-                        <span class="stat-number">632</span>
-                    </div>
-                    <div class="stat-box">
-                        <p>KINGS CONQUERED</p>
-                        <span class="stat-number">8</span>
-                    </div>
+                    <p style="font-size: 14px; margin: 5px 0;">EKC 3vs3: ROUND OF 16 (1/8 FINAL)</p>
+                    <p style="font-size: 14px; margin: 5px 0;">2 PLAYERS QUALIFIED FOR THE NATIONAL TEAM 🥉</p>
                 </div>
                 
                 <p style="margin-top: 30px; text-align: center;">
                     ▶ SEASON IN PROGRESS ◀
                 </p>
+            </div>
+            
+            <!-- Photos & Files (not season-specific) -->
+            <div class="files-box">
+                <div class="files-icon">📷</div>
+                <p>PHOTOS & OTHER FILES</p>
+                <span>Coming soon</span>
             </div>
         </section>
         
@@ -1788,7 +1045,7 @@
                 2: { 
                     name: "MANNE 'MANU' GODHE", 
                     role: "ALLROUND PLAYER", 
-                    kubbs10: 6.9,
+                    kubbs10: 7.4,
                     power: 8.5,
                     acc_under5: 8.5,
                     acc5_7: 7.0,
@@ -1802,7 +1059,7 @@
                 3: { 
                     name: "PATRIK 'JUNGUNS' JANGEMO", 
                     role: "POWER THROWER", 
-                    kubbs10: 6.8,
+                    kubbs10: 7.1,
                     power: 9.0,
                     acc_under5: 8.5,
                     acc5_7: 7.5,
@@ -1915,9 +1172,9 @@
             document.getElementById('cardAcc_over7').innerHTML = 'Accuracy >7m: ' + generateKubbsHTML(player.acc_over7);
             document.getElementById('cardThrowin').innerHTML = 'Throw In: ' + generateKubbsHTML(player.throwin);
             document.getElementById('cardWC1v1').textContent = 'WC 1v1: ' + player.wc_1v1;
-            document.getElementById('cardEC1v1').textContent = 'EC 1v1: ' + player.ec_1v1;
+            document.getElementById('cardEC1v1').textContent = 'EKC 1v1: ' + player.ec_1v1;
             document.getElementById('cardTeamWC').textContent = 'Team WC: ' + player.team_wc;
-            document.getElementById('cardTeamEC').textContent = 'Team EC: ' + player.team_ec;
+            document.getElementById('cardTeamEC').textContent = 'Team EKC: ' + player.team_ec;
             document.getElementById('cardTotal').textContent = 'Total score: ' + player.kubbs10;
             
             // Generate pixel face for card (same as preview)
@@ -2057,38 +1314,6 @@
                 observer.observe(section);
             });
         });
-         // Highscore Functions
-        window.showHighscores = function() {
-            document.getElementById('highscoreModal').classList.add('active');
-        };
-
-        window.closeHighscores = function() {
-            document.getElementById('highscoreModal').classList.remove('active');
-        };
-
-        window.switchHighscoreTab = function(tab) {
-            const tabs = document.querySelectorAll('.highscore-tab');
-            const contents = document.querySelectorAll('.highscore-tab-content');
-            
-            tabs.forEach(t => t.classList.remove('active'));
-            contents.forEach(c => c.classList.remove('active'));
-            
-            if (tab === 'kings') {
-                tabs[0].classList.add('active');
-                document.getElementById('highscore-kings').classList.add('active');
-            } else if (tab === 'cross') {
-                tabs[1].classList.add('active');
-                document.getElementById('highscore-cross').classList.add('active');
-            }
-        };
-
-        // Close modal when clicking outside
-        document.addEventListener('click', function(e) {
-            const modal = document.getElementById('highscoreModal');
-            if (e.target === modal) {
-                closeHighscores();
-            }
-        });
         // Language Switcher
 let currentLang = 'en';
 
@@ -2099,6 +1324,7 @@ const translations = {
         
         // Marquee
         marquee: "▶ CHAMPIONS OF NORRTÄLJE TOURNAMENT 3 JAN 2026 ◀",
+        marquee2: "▶ SUCCESS FOR CC IN THE EKC: 1/8 FINAL + 2 PLAYERS ON THE NATIONAL TEAM ◀",
         
         // Navigation
         nav_about: "ABOUT",
@@ -2113,7 +1339,6 @@ const translations = {
         
         // Team
         team_title: "KUBB TEAM MEMBERS",
-        highscores: "▶ HIGHSCORES ◀",
         
         // Player roles
         role_anchor: "TEAM ANCHOR",
@@ -2127,9 +1352,11 @@ const translations = {
         stats_title: "SEASON RESULTS",
         tournament_results: "🏆 TOURNAMENT RESULTS 🏆",
         wc_6v6: "WC 6vs6: ROUND OF 16",
-        ec_3v3: "EC 3vs3: ROUND OF 32",
+        ec_3v3: "EKC 3vs3: ROUND OF 32",
         winner_norrtalje: "WINNER OF NORRTÄLJE CUP",
         upcoming: "UPCOMING",
+        ekc_2026_result: "EKC 3vs3: ROUND OF 16 (1/8 FINAL)",
+        national_team: "2 PLAYERS QUALIFIED FOR THE NATIONAL TEAM 🥉",
         games_won: "GAMES WON",
         win_streak: "WIN STREAK",
         kubbs_toppled: "KUBBS TOPPLED",
@@ -2164,6 +1391,7 @@ const translations = {
         
         // Marquee
         marquee: "▶ MÄSTARE I NORRTÄLJETURNERINGEN 3 JAN 2026 ◀",
+        marquee2: "▶ FRAMGÅNG FÖR CC I EKC: ÅTTONDELSFINAL + 2 SPELARE UTTAGNA TILL LANDSLAGET ◀",
         
         // Navigation
         nav_about: "OM OSS",
@@ -2173,12 +1401,11 @@ const translations = {
         
         // About
         about_title: "OM OSS",
-        about_p1: "Välkommen till CC KUBB TEAM, etablerat 2008 i Stockholm, Sverige! Vi är en dedikerad grupp spelare som älskar kubbspelet. Vi har tävlat i VM och EM. Vår senaste vinst i Norrtäljepokalen (januari 2026) och #10 nationell ranking speglar vår senaste progression i sporten.",
+        about_p1: "Välkommen till CC KUBB TEAM, etablerat 2008 i Stockholm, Sverige! Vi är en dedikerad grupp spelare som älskar kubbspelet. Vi har tävlat i VM och EKC. Vår senaste vinst i Norrtäljepokalen (januari 2026) och #10 nationell ranking speglar vår senaste progression i sporten.",
         about_p2: "För oss är kubb en passion vi delar som ett lag. Vi ser varje match som en chans att förbättra oss och njuta av att tävla tillsammans.",
         
         // Team
         team_title: "KUBBLAGETS MEDLEMMAR",
-        highscores: "▶ TOPPLISTA ◀",
         
         // Player roles
         role_anchor: "LAGETS ANKARE",
@@ -2192,9 +1419,11 @@ const translations = {
         stats_title: "SÄSONGSRESULTAT",
         tournament_results: "🏆 TURNERINGSRESULTAT 🏆",
         wc_6v6: "VM 6vs6: ÅTTONDELSFINAL",
-        ec_3v3: "EM 3vs3: SEXTONDELSFINAL",
+        ec_3v3: "EKC 3vs3: SEXTONDELSFINAL",
         winner_norrtalje: "VINNARE AV NORRTÄLJEPOKALEN",
         upcoming: "KOMMANDE",
+        ekc_2026_result: "EKC 3vs3: ÅTTONDELSFINAL",
+        national_team: "2 SPELARE KVALIFICERADE TILL LANDSLAGET 🥉",
         games_won: "VUNNA MATCHER",
         win_streak: "VINSTSVIT",
         kubbs_toppled: "FÄLLDA KUBBAR",
@@ -2238,11 +1467,11 @@ window.switchLanguage = function(lang) {
     document.querySelector('.tagline').textContent = t.tagline;
     document.querySelector('.marquee-content').innerHTML = `
         <span>${t.marquee}</span>
+        <span>${t.marquee2}</span>
         <span>${t.marquee}</span>
+        <span>${t.marquee2}</span>
         <span>${t.marquee}</span>
-        <span>${t.marquee}</span>
-        <span>${t.marquee}</span>
-        <span>${t.marquee}</span>
+        <span>${t.marquee2}</span>
     `;
     
     // Navigation
@@ -2260,7 +1489,6 @@ window.switchLanguage = function(lang) {
     
     // Team section
     document.querySelector('#team h2').textContent = t.team_title;
-    document.querySelector('.highscore-link p').textContent = t.highscores;
     
     // Update player roles
     const roles = [t.role_anchor, t.role_allround, t.role_power, t.role_allround, 
@@ -2279,11 +1507,6 @@ window.switchLanguage = function(lang) {
     season2025.querySelectorAll('p')[1].textContent = `${t.wc_6v6}`;
     season2025.querySelectorAll('p')[2].textContent = `${t.ec_3v3}`;
     
-    const stats2025 = season2025.querySelectorAll('.stat-box p');
-    stats2025[0].textContent = t.games_won;
-    stats2025[2].textContent = t.win_streak;
-    stats2025[4].textContent = t.kubbs_toppled;
-    stats2025[6].textContent = t.kings_conquered;
     season2025.querySelector('p:last-child').textContent = t.ranked_nationally;
     
     // 2026 season
@@ -2291,13 +1514,9 @@ window.switchLanguage = function(lang) {
     season2026.querySelector('p:first-child').textContent = t.tournament_results;
     season2026.querySelectorAll('p')[1].textContent = t.winner_norrtalje;
     season2026.querySelectorAll('p')[2].textContent = `${t.wc_6v6.split(':')[0]}: ${t.upcoming}`;
-    season2026.querySelectorAll('p')[3].textContent = `${t.ec_3v3.split(':')[0]}: ${t.upcoming}`;
+    season2026.querySelectorAll('p')[3].textContent = t.ekc_2026_result;
+    season2026.querySelectorAll('p')[4].textContent = t.national_team;
     
-    const stats2026 = season2026.querySelectorAll('.stat-box p');
-    stats2026[0].textContent = t.games_won;
-    stats2026[2].textContent = t.win_streak;
-    stats2026[4].textContent = t.kubbs_toppled;
-    stats2026[6].textContent = t.kings_conquered;
     season2026.querySelector('p:last-child').textContent = t.season_progress;
     
     // Contact section
